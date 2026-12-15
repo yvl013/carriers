@@ -17,12 +17,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.4.4",
-          "buildVersion": "19",
-          "date": "2026-11-21",
-          "localizedDescription": "1.4.4: в «Смене профиля» список сворачивается после выбора, кнопка «Установить» сразу видна.",
-          "downloadURL": "https://github.com/yvl013/carriers/releases/download/v1.4.4/Carriers-1.4.4.ipa",
-          "size": 3624124,
+          "version": "1.5",
+          "buildVersion": "20",
+          "date": "2026-12-15",
+          "localizedDescription": "1.5: профили операторов 74.0 из iOS 27.3; добавлен MobiCom_mn (для МегаФона).",
+          "downloadURL": "https://github.com/yvl013/carriers/releases/download/v1.5/Carriers-1.5.ipa",
+          "size": 3749568,
           "minOSVersion": "17.0"
         }
       ],
