@@ -1,0 +1,21 @@
+# Carriers Loopback — профиль для Clash Mi.
+# Заворачивает в туннель только сеть 10.7.0.0/16 и возвращает подключения
+# к 10.7.0.1 обратно в iPhone (нужно Carriers и SideStore).
+# Остальной трафик идёт напрямую, мимо туннеля.
+mode: rule
+ipv6: false
+log-level: warning
+proxies: []
+rules:
+  - MATCH,DIRECT
+tun:
+  enable: true
+  stack: gvisor
+  mtu: 1280
+  auto-route: true
+  loopback-address:
+    - 10.7.0.1
+  inet4-route-address:
+    - 10.7.0.0/16
+  inet4-route-exclude-address:
+    - 0.0.0.0/0
