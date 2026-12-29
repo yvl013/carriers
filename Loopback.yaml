@@ -2,12 +2,22 @@
 # Заворачивает в туннель только сеть 10.7.0.0/16 и возвращает подключения
 # к 10.7.0.1 обратно в iPhone (нужно Carriers и SideStore).
 # Остальной трафик идёт напрямую, мимо туннеля.
+# Раздел dns нужен, потому что имена сайтов iPhone при включённом VPN
+# спрашивает у Clash Mi: без него приложения пишут «нет интернета».
 mode: rule
 ipv6: false
 log-level: warning
 proxies: []
 rules:
   - MATCH,DIRECT
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  nameserver:
+    - 77.88.8.8
+    - 1.1.1.1
+    - 8.8.8.8
 tun:
   enable: true
   stack: gvisor
@@ -17,5 +27,6 @@ tun:
     - 10.7.0.1
   inet4-route-address:
     - 10.7.0.0/16
+    - 198.18.0.0/30
   inet4-route-exclude-address:
     - 0.0.0.0/0
