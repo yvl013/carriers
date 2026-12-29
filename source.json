@@ -11,11 +11,20 @@
       "bundleIdentifier": "app.cswitch.carrierswitch",
       "developerName": "yvl013",
       "subtitle": "Профиль оператора без компьютера",
-      "localizedDescription": "Меняет профиль оператора (carrier bundle Apple) прямо с iPhone. Для SIM МТС, Билайн, МегаФон, T2 и MVNO. Нужны Wi-Fi и LocalDevVPN.",
+      "localizedDescription": "Меняет профиль оператора (carrier bundle Apple) прямо с iPhone. Для SIM МТС, Билайн, МегаФон, T2 и MVNO. Нужны Wi-Fi и VPN-петля: Clash Mi или LocalDevVPN.",
       "iconURL": "https://github.com/yvl013/carriers/releases/download/v1.4/Carriers-icon.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "1.5.3",
+          "buildVersion": "23",
+          "date": "2026-12-29",
+          "localizedDescription": "1.5.3: работает с Clash Mi вместо LocalDevVPN (его убрали из App Store); кнопка VPN подсказывает, как настроить.",
+          "downloadURL": "https://github.com/yvl013/carriers/releases/download/v1.5.3/Carriers-1.5.3.ipa",
+          "size": 3565880,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.5",
           "buildVersion": "20",
@@ -29,7 +38,7 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSLocalNetworkUsageDescription": "Нужно для связи с этим iPhone через LocalDevVPN и для создания сопряжения."
+          "NSLocalNetworkUsageDescription": "Нужно для связи с этим iPhone через локальный VPN и для создания сопряжения."
         }
       }
     }
