@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carriers</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f2f6;--card:#fff;--t:#17171a;--s:#5c5c66;--a:#175fc4;--on:#fff;--k:#0c0c0f;--l:#dcdce2}
+@media(prefers-color-scheme:dark){:root{--bg:#101013;--card:#1d1d22;--t:#f1f1f4;--s:#a5a5b0;--a:#79aeff;--on:#0b1a33;--l:#34343c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:18px;margin:0 0 6px}p{margin:0 0 10px}
+.lead{color:var(--s);margin-bottom:22px}
+section{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px}
+.n{width:28px;height:28px;border-radius:50%;background:var(--a);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border:0;border-radius:12px;background:var(--a);color:var(--on);font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;text-align:center}
+code{display:block;background:var(--k);color:#e8e8ec;border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin-top:8px}
+small{color:var(--s);font-size:15px}.day{display:block}.day h2{margin-bottom:8px}ol{margin:0;padding-left:22px}
+a{color:var(--a)}li{margin-bottom:6px}details{margin-top:12px}summary{color:var(--a);min-height:32px;cursor:pointer}details ol{margin-top:6px}
+.t{border:0;text-align:left;display:inline;width:auto;min-height:0;background:none;color:var(--a);font:inherit;padding:0;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1>Carriers</h1>
+<p class="lead">Меняет профиль оператора прямо на iPhone. Без компьютера, Apple ID и продления каждые 7 дней. Нужны iOS 27 и Wi-Fi.</p>
+
+<section><div class="n">1</div><div><h2>Два бесплатных приложения</h2>
+<a class="b" href="https://apps.apple.com/app/id1436902243">Установить iSH</a>
+<a class="b" href="https://apps.apple.com/app/id6744321968">Установить Clash Mi</a>
+<p style="margin:10px 0 0"><small>Уже стоит LocalDevVPN? Включите его, тогда Clash Mi и шаг 2 не нужны.</small></p></div></section>
+
+<section><div class="n">2</div><div><h2>Настройка Clash Mi</h2>
+<ol><li>Откройте Clash Mi один раз и примите условия.</li><li>Вернитесь сюда и нажмите кнопку. В Clash Mi откроется «Добавление подписки», ссылка уже вписана. Нажмите галочку справа вверху.</li></ol>
+<a class="b" href="clashmi://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyvl013%2Fcarriers%2Fmain%2FLoopback.yaml&amp;name=Carriers%20Loopback&amp;overwrite=false">Добавить профиль</a>
+<ol start="3" style="margin-top:12px"><li>На главном экране в строке «Мои профили» должно быть Carriers Loopback. Если там другой, нажмите на строку и выберите его.</li><li>Режим оставьте «Правила».</li><li>Включите переключатель наверху и разрешите iOS добавить VPN.</li></ol>
+<details><summary>Кнопка не сработала</summary>
+<ol><li>Скопируйте ссылку: <button class="t" id="copy2" type="button">скопировать</button><code id="link">https://raw.githubusercontent.com/yvl013/carriers/main/Loopback.yaml</code></li><li>В Clash Mi справа от «Мои профили» нажмите «+» → «Добавление подписки».</li><li>Вставьте ссылку, в поле «Примечание» напишите Carriers Loopback и нажмите галочку справа вверху.</li></ol></details>
+<p style="margin:10px 0 0"><small>Покупать или получать профили в Clash Mi не нужно. Интернет через Carriers Loopback не идёт. Другой VPN на это время выключится.</small></p></div></section>
+
+<section><div class="n">3</div><div><h2>Запуск Carriers в iSH</h2>
+<ol><li>Подключитесь к Wi-Fi и скопируйте команду.</li></ol>
+<button class="b" id="copy" type="button">Скопировать команду</button>
+<code id="cmd">wget -qO- https://raw.githubusercontent.com/yvl013/carriers/main/ish.sh | sh</code>
+<ol start="2" style="margin-top:12px"><li>Откройте iSH, вставьте команду и нажмите «Ввод».</li><li>На вопрос про запуск вместе с iSH введите 1 и нажмите «Ввод». Тогда набирать ничего больше не придётся.</li><li>Разрешите локальную сеть и геолокацию.</li></ol>
+<p style="margin:10px 0 0"><small>Координаты не сохраняются и не отправляются: геолокация только не даёт iSH уснуть.</small></p></div></section>
+
+<section><div class="n">4</div><div><h2>Сопряжение</h2>
+<ol><li>Когда iSH напишет «Жду 5 минут», не закрывайте его и откройте Настройки → Конфиденциальность и безопасность → Режим разработчика (в самом низу).</li><li>Внизу нажмите Pair with Carriers. Если iPhone спросит свой пароль, введите его.</li><li>Вернитесь в iSH, запомните код и введите его в Настройках.</li></ol>
+<p style="margin:10px 0 0"><small>Нет пункта «Режим разработчика»? Обычно iPhone его скрывает. Закройте Настройки и откройте снова, пока iSH ждёт.</small></p></div></section>
+
+<section><div class="n">5</div><div><h2>Режим разработчика</h2>
+<p>Там же включите переключатель, если он выключен. iPhone перезагрузится и попросит подтвердить. После этого снова включите Clash Mi и откройте iSH.</p></div></section>
+
+<section class="day"><h2>Дальше, каждый раз</h2>
+<ol><li>Включите Wi-Fi и Clash Mi.</li><li>Откройте iSH. Если меню не появилось, наберите carriers.</li><li>Выберите цифрами SIM и профиль: подходящие для вашего оператора стоят первыми. 9 возвращает штатный.</li></ol></section>
+
+<p><small>Профили Apple не изменены. Программа не показывает и не отправляет номера SIM. <a href="https://github.com/yvl013/carriers">Подробная инструкция</a></small></p>
+</main>
+<script>
+function copy(btn,src,done){
+  document.getElementById(btn).onclick=async function(){
+    var c=document.getElementById(src);
+    try{await navigator.clipboard.writeText(c.textContent);this.textContent=done}
+    catch(e){var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);this.textContent='Текст выделен, скопируйте его'}
+  };
+}
+copy('copy','cmd','Скопировано, откройте iSH');
+copy('copy2','link','скопировано');
+</script>
+</body>
+</html>
