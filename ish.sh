@@ -2,7 +2,7 @@
 # Carriers для iSH: установка и обновление.
 #   wget -qO- https://raw.githubusercontent.com/yvl013/carriers/main/ish.sh | sh
 BASE="${CARRIERS_BASE:-https://raw.githubusercontent.com/yvl013/carriers/main}"
-SUM=4b9222b28cfc79c5c0ea955e07832d1bafd3d4d77e981774d200ed88aa4f643b
+SUM=b08fa58bd022fb8b62966d39d60b46408e6c37184d98a7183bbbb86c034bc2f3
 BIN=/usr/local/bin/carriers
 NEW="$BIN.new"
 AUTO='command -v carriers >/dev/null && [ -t 0 ] && carriers # Carriers'
