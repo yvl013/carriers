@@ -1,9 +1,6 @@
-# Carriers Loopback — профиль для Clash Mi.
-# Заворачивает в туннель только сеть 10.7.0.0/16 и возвращает подключения
-# к 10.7.0.1 обратно в iPhone (нужно Carriers и SideStore).
-# Остальной трафик идёт напрямую, мимо туннеля.
-# Раздел dns нужен, потому что имена сайтов iPhone при включённом VPN
-# спрашивает у Clash Mi: без него приложения пишут «нет интернета».
+# Carriers Loopback — профиль для Clash Mi. Версия 30.12.2026.
+# Подключения к 10.7.0.1 возвращаются обратно в iPhone: так Carriers и
+# SideStore обращаются к своему же телефону. Остальное идёт мимо туннеля.
 mode: rule
 ipv6: false
 log-level: warning
@@ -11,9 +8,14 @@ proxies: []
 rules:
   - MATCH,DIRECT
 dns:
+  # При включённом VPN iPhone спрашивает адреса сайтов у Clash Mi.
+  # Без этого раздела приложения пишут «нет интернета».
   enable: true
   ipv6: false
   enhanced-mode: redir-host
+  # Отсюда Clash Mi берёт адрес туннеля: 10.7.1.1, как у LocalDevVPN.
+  # По нему VPN узнают приложение Carriers и SideStore.
+  fake-ip-range: 10.7.1.1/16
   nameserver:
     - 77.88.8.8
     - 1.1.1.1
@@ -23,10 +25,18 @@ tun:
   stack: gvisor
   mtu: 1280
   auto-route: true
+  dns-hijack:
+    - any:53
   loopback-address:
     - 10.7.0.1
+  # Только нужные адреса: сам iPhone и DNS туннеля. Вся сеть 10.7.0.0/16
+  # сбивает SideStore: он принимает за iPhone адрес 10.7.0.0.
   inet4-route-address:
-    - 10.7.0.0/16
-    - 198.18.0.0/30
+    - 10.7.0.1/32
+    - 10.7.1.0/30
   inet4-route-exclude-address:
     - 0.0.0.0/0
+  # Обязательно: без этой строки Clash Mi забирает в туннель весь IPv6.
+  # Тогда iPhone считает VPN основной сетью, и сопряжение может не пройти.
+  inet6-route-address:
+    - fdfe:dcba:9876::/126
